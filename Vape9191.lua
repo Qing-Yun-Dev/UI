@@ -359,7 +359,9 @@ function UI:Window(text, preset, closebind)
 
                 NotificationHold:Destroy()
                 
-                pcall(callback)
+                if typeof(callback) == "function" then
+                    callback()
+                end
             end
         )
     end
